@@ -3,22 +3,33 @@ class Solution {
         int m=triangle.size();
         int n=triangle.get(m-1).size();
         int[][] dp=new int[m][n];
-        for(int[] row:dp)
+        dp[0][0]=triangle.get(0).get(0);
+
+        for(int i=1;i<m;i++)
         {
-            Arrays.fill(row,Integer.MAX_VALUE);
+            for(int j=0;j<=i;j++)
+            {
+                int down=Integer.MAX_VALUE;
+                if(j<i)
+                {
+                    down=triangle.get(i).get(j)+dp[i-1][j];
+                }
+                int leftd=Integer.MAX_VALUE/2;
+                if(j>0)
+                {
+                      leftd=triangle.get(i).get(j)+dp[i-1][j-1];
+                }
+
+                dp[i][j]=Math.min(down,leftd);
+            }
         }
 
-        return solve(triangle,0,0,dp);
-    }
+        int min=Integer.MAX_VALUE;
+        for(int i=0;i<n;i++)
+        {
+            min=Math.min(min,dp[m-1][i]);
+        }
 
-    public static int solve(List<List<Integer>> grid,int i,int j,int[][] dp)
-    {
-        if(i==grid.size()-1) return grid.get(i).get(j);
-        if(dp[i][j]!=Integer.MAX_VALUE) return dp[i][j];
-
-        int down=grid.get(i).get(j)+solve(grid,i+1,j,dp);
-        int rightd=grid.get(i).get(j)+solve(grid,i+1,j+1,dp);
-
-        return dp[i][j]=Math.min(down,rightd);
+        return min;
     }
 }
