@@ -1,23 +1,31 @@
 class Solution {
     public int uniquePathsWithObstacles(int[][] obstacleGrid) {
-        int i=obstacleGrid.length;
-        int j=obstacleGrid[0].length;
-        int[][] dp=new int[i][j];
+        int m=obstacleGrid.length;
+        int n=obstacleGrid[0].length;
+        int[][] dp=new int[m][n];
 
-        return solve(obstacleGrid,i-1,j-1,dp);
-
-    }
-
-    public static int solve(int[][] grid,int i,int j,int[][] dp)
-    {
-        if((i>=0 && j>=0 && grid[i][j]==1)|| (i<0 || j<0)) return 0;
-        if(i==0 && j==0) return dp[i][j]=1;
-        if(dp[i][j]!=0) return dp[i][j];
-
-        int up=solve(grid,i-1,j,dp);
-        int left=solve(grid,i,j-1,dp);
-
-        return dp[i][j]=up+left;
-
+        for(int i=0;i<m;i++)
+        {
+            for(int j=0;j<n;j++)
+            {
+                if(i==0 && j==0 && obstacleGrid[i][j]!=1){
+                    dp[i][j]=1;
+                }
+                else{
+                int up=0,left=0;
+                if(i>0 && obstacleGrid[i][j]!=1)
+                {
+                    up=dp[i-1][j];
+                }
+                if(j>0 && obstacleGrid[i][j]!=1)
+                {
+                    left=dp[i][j-1];
+                }
+                dp[i][j]=up+left;
+                }
+                
+            }
+        }
+      return dp[m-1][n-1];
     }
 }
