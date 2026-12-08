@@ -8,17 +8,17 @@ class Solution {
 
     public static void solve(int start,int n,int k,List<Integer> list,List<List<Integer>> result)
     {
-        if(list.size()==k)
-        {
-            result.add(new ArrayList<>(list));
-            return;
-        }
+       if(list.size()==k)
+       {
+        result.add(new ArrayList<>(list));
+        return;
+       }
 
-        for(int i=start;i<=n;i++)
-        {
-            list.add(i);
-            solve(i+1,n,k,list,result);
-            list.remove(list.size()-1);
-        }
+       for(int i=start;i<=n;i++)
+       {
+        list.add(i);
+        solve(i+1,n,k,list,result);
+        list.remove(list.size()-1);
+       }
     }
 }
