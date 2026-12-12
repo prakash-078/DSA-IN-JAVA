@@ -8,7 +8,7 @@ class Solution {
             int h=Math.min(height[left],height[right]);
             int w=right-left;
             int area=h*w;
-            max=Math.max(area,max);
+            max=Math.max(max,area);
             if(height[left]<=height[right])
             {
                 left++;
@@ -18,6 +18,7 @@ class Solution {
                 right--;
             }
         }
+
         return max;
         
     }
