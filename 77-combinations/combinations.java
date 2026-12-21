@@ -1,24 +1,22 @@
 class Solution {
     public List<List<Integer>> combine(int n, int k) {
-        List<List<Integer>> result=new ArrayList<>();
-        List<Integer> list=new ArrayList<>();
-        solve(1,n,k,list,result);
-        return result;
+       List<List<Integer>> result=new ArrayList<>();
+       generate(1,n,k,result,new ArrayList<>());
+       return result;
     }
 
-    public static void solve(int start,int n,int k,List<Integer> list,List<List<Integer>> result)
+    public static void generate(int index,int n,int k,List<List<Integer>> result,List<Integer> list)
     {
-       if(list.size()==k)
-       {
-        result.add(new ArrayList<>(list));
-        return;
-       }
-
-       for(int i=start;i<=n;i++)
-       {
-        list.add(i);
-        solve(i+1,n,k,list,result);
-        list.remove(list.size()-1);
-       }
+        if(list.size()==k)
+        {
+            result.add(new ArrayList<>(list));
+            return;
+        }
+        for(int i=index;i<=n;i++)
+        {
+            list.add(i);
+            generate(i+1,n,k,result,list);
+            list.remove(list.size()-1);
+        }
     }
 }
