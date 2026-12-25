@@ -13,10 +13,11 @@ class Solution {
             result.add(new ArrayList<>(list));
             return;
         }
-        if(target<0)
+        if(target<0 || index==arr.length)
         {
             return;
         }
+
         for(int i=index;i<arr.length;i++)
         {
             if(i>index && arr[i]==arr[i-1])
